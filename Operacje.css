@@ -1,0 +1,1434 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #20252b;
+    color: white;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 150px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #263238;
+    border-bottom: 5px solid #111820;
+}
+
+header h1 {
+    font-size: 44px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    min-height: 650px;
+    width: 100%;
+
+    padding: 40px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #37474f;
+}
+
+
+/* =========================
+   GŁÓWNY PANEL OPERACJI
+========================= */
+
+.operation {
+    width: 650px;
+    max-width: calc(100% - 40px);
+    min-height: 500px;
+
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #1c2228;
+
+    border: 5px solid #111820;
+    border-radius: 20px;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.operation h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   INSTRUKCJE
+========================= */
+
+.instruction {
+    color: #b0bec5;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   PRZYCISKI OGÓLNE
+========================= */
+
+.button {
+    width: 300px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    color: white;
+
+    transition: 0.15s;
+}
+
+.button:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+
+/* =========================
+   ANULUJ / POWRÓT
+========================= */
+
+.cancel {
+    width: 230px;
+    height: 50px;
+
+    background-color: #546e7a;
+    box-shadow: 0 5px 0 #263238;
+
+    font-size: 20px;
+}
+
+.cancel:hover {
+    background-color: #607d8b;
+}
+
+
+/* =========================
+   SALDO
+========================= */
+
+.balance {
+    width: 500px;
+    max-width: 100%;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background-color: #080c0f;
+    border: 4px solid #1565c0;
+    border-radius: 10px;
+
+    color: #90caf9;
+
+    font-size: 48px;
+    font-weight: bold;
+
+    margin-bottom: 25px;
+}
+
+.info {
+    font-size: 22px;
+    color: #b0bec5;
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   WPŁATA
+========================= */
+
+.deposit h2 {
+    color: #66bb6a;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.deposit form {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================
+   WYBÓR WALUTY
+========================= */
+
+.currency-form {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+}
+
+.currency-buttons {
+    width: 360px;
+    max-width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.currency-buttons button {
+    width: 100%;
+    height: 90px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid #1565c0;
+    border-radius: 10px;
+
+    background-color: #263238;
+    color: white;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #0d47a1;
+
+    transition: 0.1s;
+}
+
+.currency-buttons button:hover {
+    background-color: #1565c0;
+}
+
+.currency-buttons button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.currency-buttons span {
+    font-size: 16px;
+    color: #b0bec5;
+}
+
+
+/* =========================
+   GŁÓWNA KWOTA WPŁATY
+========================= */
+
+.total-box {
+    width: 100%;
+
+    padding: 18px 25px;
+    margin-bottom: 20px;
+
+    text-align: center;
+
+    background-color: #080c0f;
+    border: 4px solid #2e7d32;
+    border-radius: 12px;
+
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.total-box p {
+    margin-bottom: 5px;
+
+    color: #b0bec5;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#total {
+    color: #66bb6a;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   BANKNOTY WPŁATA
+========================= */
+
+.deposit .banknotes {
+    width: 320px;
+    max-width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    gap: 10px;
+
+    margin: 0 auto 20px;
+}
+
+.deposit .banknotes button {
+    width: 100%;
+    height: 65px;
+
+    border: 3px solid #2e7d32;
+    border-radius: 10px;
+
+    background-color: #263238;
+    color: white;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #1b5e20;
+
+    transition: 0.1s;
+}
+
+.deposit .banknotes button:hover {
+    background-color: #2e7d32;
+}
+
+.deposit .banknotes button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+
+/* =========================
+   LISTA WPŁACONYCH BANKNOTÓW
+========================= */
+
+.deposit-info {
+    width: 320px;
+    min-height: 190px;
+
+    margin-bottom: 20px;
+    padding: 12px 20px;
+
+    background-color: #263238;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.deposit-info h3 {
+    margin-bottom: 8px;
+
+    color: #90a4ae;
+    font-size: 16px;
+}
+
+#banknotesList {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.banknote-row {
+    width: 100%;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 15px;
+
+    background-color: #1c2228;
+    border-radius: 5px;
+
+    color: white;
+    font-size: 17px;
+}
+
+
+/* =========================
+   PRZYCISKI WPŁATY
+========================= */
+
+.deposit-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+.deposit-buttons button {
+    height: 60px;
+
+    padding: 0 25px;
+
+    border: none;
+    border-radius: 9px;
+
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.1s;
+}
+
+#deposit {
+    background-color: #2e7d32;
+    box-shadow: 0 4px 0 #1b5e20;
+}
+
+#deposit:hover {
+    background-color: #388e3c;
+}
+
+#return {
+    background-color: #c62828;
+    box-shadow: 0 4px 0 #8e0000;
+}
+
+#return:hover {
+    background-color: #d32f2f;
+}
+
+.deposit-buttons button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+
+/* =========================
+   WYPŁATA
+========================= */
+
+.withdrawal {
+    min-height: 500px;
+}
+
+.withdrawal h2 {
+    color: #ef5350;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   WYBÓR KWOTY
+========================= */
+
+.withdrawal-amounts {
+    width: 360px;
+    max-width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+    margin: 10px auto 25px;
+}
+
+.withdrawal-amounts button {
+    width: 100%;
+    height: 70px;
+
+    border: 3px solid #c62828;
+    border-radius: 10px;
+
+    background-color: #263238;
+    color: white;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #8e0000;
+
+    transition: 0.1s;
+}
+
+.withdrawal-amounts button:hover {
+    background-color: #c62828;
+}
+
+.withdrawal-amounts button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+
+/* =========================
+   INNA KWOTA
+========================= */
+
+#otherAmountBox {
+    display: none;
+
+    width: 360px;
+    max-width: 100%;
+
+    padding: 20px;
+    margin-bottom: 25px;
+
+    background-color: #263238;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+#otherAmountBox p {
+    margin-bottom: 12px;
+
+    color: #b0bec5;
+    font-size: 18px;
+}
+
+#otherAmountBox input {
+    width: 100%;
+    height: 55px;
+
+    margin-bottom: 15px;
+    padding: 10px;
+
+    border: 3px solid #c62828;
+    border-radius: 8px;
+
+    background-color: #080c0f;
+    color: white;
+
+    font-size: 24px;
+    text-align: center;
+}
+
+#otherAmountBox button {
+    width: 100%;
+    height: 55px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #c62828;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#otherAmountBox button:hover {
+    background-color: #d32f2f;
+}
+
+
+/* =========================
+   EKRAN WYDAWANIA GOTÓWKI
+========================= */
+
+#cashOutput {
+    width: 420px;
+    max-width: 100%;
+    min-height: 420px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+
+/* =========================
+   BANKOMAT
+========================= */
+
+#cashMachine {
+    width: 360px;
+    height: 230px;
+
+    margin: 10px auto;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    position: relative;
+}
+
+#banknoteSlot {
+    width: 350px;
+    height: 190px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+}
+
+#banknoteSlot > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 18px;
+    color: #90a4ae;
+}
+
+
+/* =========================
+   BANKNOT W ANIMACJI
+========================= */
+
+.banknote {
+    position: absolute;
+    bottom: 0;
+
+    width: 95px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #78909c;
+    border: 3px solid #455a64;
+    border-radius: 8px;
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 0 #263238;
+
+    box-sizing: border-box;
+
+    animation: banknoteIn 0.2s ease-out;
+}
+
+@keyframes banknoteIn {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   INFORMACJA O WYDAWANIU
+========================= */
+
+#banknoteInfo {
+    width: 420px;
+    max-width: 100%;
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 15px 0;
+
+    text-align: center;
+
+    color: #b0bec5;
+
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+
+/* =========================
+   FORMULARZ ODBIORU
+========================= */
+
+#cashOutput form {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 10px;
+}
+
+#takeCash {
+    display: none;
+
+    width: 180px;
+    height: 60px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #2e7d32;
+    color: white;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #1b5e20;
+}
+
+#takeCash:hover {
+    background-color: #388e3c;
+}
+
+#takeCash:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+
+/* =========================
+   BŁĘDY
+========================= */
+
+.error-message {
+    max-width: 400px;
+
+    margin: 15px 0 20px;
+
+    color: #ef9a9a;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    text-align: center;
+
+    line-height: 1.4;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    height: 120px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background-color: #161b20;
+    color: #90a4ae;
+
+    font-size: 16px;
+}
+
+footer a {
+    color: #90caf9;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   TELEFON / MAŁY EKRAN
+========================= */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px 0;
+    }
+
+    .operation {
+        width: calc(100% - 20px);
+        max-width: 100%;
+
+        padding: 25px 15px;
+    }
+
+    .operation h2 {
+        font-size: 32px;
+    }
+
+    .currency-buttons,
+    .withdrawal-amounts {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .deposit .banknotes {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .deposit-buttons {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }
+
+    .deposit-buttons button {
+        width: 240px;
+    }
+
+    .deposit-info {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    #cashOutput {
+        width: 100%;
+    }
+
+    #cashMachine {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    #banknoteSlot {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    #banknoteInfo {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .banknote {
+        width: 85px;
+        font-size: 16px;
+    }
+}
+/* =========================
+   HISTORIA TRANSAKCJI
+========================= */
+
+.transaction-history {
+    width: 500px;
+    max-width: 100%;
+
+    max-height: 450px;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.transaction {
+    width: 100%;
+
+    padding: 15px;
+
+    background-color: #263238;
+    border-radius: 10px;
+
+    border-left: 4px solid #1565c0;
+}
+
+.transaction-top,
+.transaction-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.transaction-top {
+    margin-bottom: 8px;
+
+    color: #b0bec5;
+}
+
+.transaction-top strong {
+    color: white;
+}
+
+.transaction-bottom {
+    font-size: 20px;
+}
+
+.transaction-bottom strong {
+    color: #90caf9;
+}
+
+.transaction-pln {
+    margin-top: 8px;
+
+    color: #90a4ae;
+
+    font-size: 14px;
+}
+
+/* =========================
+   POTWIERDZENIE TRANSAKCJI
+========================= */
+
+.receipt-choice {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    margin-top: 25px;
+}
+
+.receipt-choice button,
+.receipt-buttons button {
+    width: 180px;
+    height: 65px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #1565c0;
+    color: white;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #0d47a1;
+}
+
+.receipt-choice button:hover,
+.receipt-buttons button:hover {
+    background-color: #1976d2;
+}
+
+.receipt {
+    width: 420px;
+    max-width: 100%;
+
+    padding: 25px;
+
+    background-color: #f5f5f5;
+    color: #111;
+
+    border-radius: 5px;
+
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.receipt hr {
+    border: none;
+    border-top: 1px solid #999;
+
+    margin: 12px 0;
+}
+
+.receipt-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    margin-top: 25px;
+}
+
+.receipt-buttons .cancel {
+    width: 180px;
+    height: 65px;
+
+    font-size: 22px;
+}
+
+@media print {
+
+    header,
+    footer,
+    .receipt-buttons {
+        display: none;
+    }
+
+    main {
+        background: white;
+        min-height: auto;
+    }
+
+    .operation {
+        border: none;
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+ /* =========================
+    WYMIANA BANKNOTÓW
+ ========================= */
+
+.exchange h2 {
+    color: #90caf9;
+}
+
+.exchange-form {
+    width: 100%;
+    max-width: 420px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.exchange-box {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.exchange-box label {
+    color: #b0bec5;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.exchange-box select,
+.exchange-box input {
+    width: 100%;
+    height: 60px;
+
+    padding: 0 15px;
+
+    border: 3px solid #1565c0;
+    border-radius: 10px;
+
+    background-color: #263238;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+.exchange-box select {
+    cursor: pointer;
+}
+
+.exchange-box select:focus,
+.exchange-box input:focus {
+    outline: none;
+    border-color: #90caf9;
+}
+
+.exchange-arrow {
+    color: #90caf9;
+
+    font-size: 32px;
+    font-weight: bold;
+
+    margin: 2px 0;
+}
+
+.exchange-button {
+    width: 280px;
+    height: 65px;
+
+    margin-top: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #1565c0;
+    color: white;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 0 #0d47a1;
+
+    transition: 0.1s;
+}
+
+.exchange-button:hover {
+    background-color: #1976d2;
+}
+
+.exchange-button:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+.exchange-success {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 15px;
+    margin-bottom: 20px;
+
+    background-color: #1b5e20;
+
+    border-radius: 10px;
+
+    color: #c8e6c9;
+
+    font-size: 18px;
+    text-align: center;
+}
+
+/* =========================
+   DODATKOWE OPCJE WYPŁATY
+========================= */
+
+.withdrawal-extra {
+    width: 360px;
+    max-width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 15px;
+}
+
+
+/* =========================
+   DODATKOWE KWOTY
+========================= */
+
+#otherAmountBox {
+    display: none;
+
+    width: 360px;
+    max-width: 100%;
+
+    padding: 18px;
+
+    background-color: #263238;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+#otherAmountBox > p {
+    margin-bottom: 12px;
+
+    color: #b0bec5;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   DODATKOWE KWOTY
+========================= */
+
+.extra-amounts {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.extra-amounts button {
+    width: 100%;
+    height: 60px;
+
+    border: 3px solid #c62828;
+    border-radius: 9px;
+
+    background-color: #37474f;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #8e0000;
+}
+
+.extra-amounts button:hover {
+    background-color: #c62828;
+}
+
+
+/* =========================
+   DOWOLNA KWOTA
+========================= */
+
+.custom-amount {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.custom-amount p {
+    color: #90a4ae;
+
+    font-size: 16px;
+}
+
+.custom-amount input {
+    width: 100%;
+    height: 55px;
+
+    padding: 10px;
+
+    border: 3px solid #c62828;
+    border-radius: 8px;
+
+    background-color: #080c0f;
+    color: white;
+
+    font-size: 22px;
+    text-align: center;
+}
+
+.custom-amount button {
+    width: 100%;
+    height: 55px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #c62828;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #8e0000;
+}
+
+.custom-amount button:hover {
+    background-color: #d32f2f;
+}
+
+
+/* =========================
+   WYMIEŃ
+========================= */
+
+.exchange-link {
+    width: 170px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 3px solid #1565c0;
+    border-radius: 10px;
+
+    background-color: #263238;
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 0 #0d47a1;
+
+    transition: 0.1s;
+}
+
+.exchange-link:hover {
+    background-color: #1565c0;
+}
+
+.exchange-link:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.withdrawal-special-buttons {
+    display: flex;
+    gap: 10px;
+
+    grid-column: 1 / 3;
+}
+
+.withdrawal-special-buttons > * {
+    flex: 1;
+}
+
+.withdrawal-special-buttons #otherAmount {
+    height: 70px;
+
+    border: 3px solid #c62828;
+    border-radius: 10px;
+
+    background-color: #263238;
+    color: white;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #8e0000;
+}
+
+.withdrawal-special-buttons #otherAmount:hover {
+    background-color: #c62828;
+}
+
+.withdrawal-special-buttons .exchange-link {
+    width: auto;
+    height: 70px;
+}
+
+#otherAmountBox {
+    display: none;
+    width: 360px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.extra-amounts {
+    width: 360px;
+    max-width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.extra-amounts button {
+    width: 100%;
+    height: 70px;
+
+    border: 3px solid #c62828;
+    border-radius: 10px;
+
+    background-color: #263238;
+    color: white;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #8e0000;
+}
+
+.extra-amounts button:hover {
+    background-color: #c62828;
+}
+
+.custom-amount {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.custom-amount input {
+    width: 100%;
+    height: 55px;
+
+    padding: 10px;
+
+    border: 3px solid #c62828;
+    border-radius: 8px;
+
+    background-color: #080c0f;
+    color: white;
+
+    font-size: 20px;
+    text-align: center;
+}
+
+.custom-amount button {
+    width: 200px;
+    height: 55px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #c62828;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #8e0000;
+}
+

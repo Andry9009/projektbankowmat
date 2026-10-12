@@ -1,0 +1,12 @@
+BANKOMAT 3000 — WYBÓR JĘZYKA
+
+1. Zrób kopię zapasową folderu projektbankowmat.
+2. Wypakuj zawartość paczki do C:\xampp\htdocs\projektbankowmat\ i zezwól na nadpisanie plików.
+3. Po kliknięciu karty Strona Glowna.php -> wybor_karty.php zapamięta kartę i otworzy wybor_jezyka.php.
+4. Wybór języka zapisuje się w sesji PHP oraz w ciasteczku bankomat_lang. Następnie otwiera się Wprowadz pin1.html.
+5. jezyki.js tłumaczy widoczne teksty w dostępnych ekranach, także komunikaty dodawane później przez JavaScript. Nie zmienia zapytań SQL, PIN-u ani wartości konta.
+6. Obsługiwane kody: pl, en, ru, fr. Domyślnie, przed pierwszym wyborem, wyświetlany jest polski.
+
+W paczce są aktualizacje ekranów z poprzedniego pakietu dostępności, więc skopiuj wszystkie pliki z paczki, nie tylko jezyki.js.
+
+Jeśli przeglądarka ma starą kopię skryptu, użyj Ctrl+F5.

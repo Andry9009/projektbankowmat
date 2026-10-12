@@ -1,0 +1,25 @@
+BANKOMAT 3000 — USTAWIENIA DOSTĘPNOŚCI
+
+W paczce są nowe pliki:
+- Dostepnosc.php — ekran ustawień
+- dostepnosc.js — wspólny skrypt
+- dostepnosc.css — wygląd ekranu ustawień
+- dostepnosc.js.txt — ta sama zawartość JS jako .txt na wypadek problemów z pobraniem
+- zaktualizowane strony projektu — dodano do nich wspólny skrypt, który zachowuje wybór ustawień między ekranami
+
+INSTALACJA
+1. Zrób kopię zapasową folderu projektu.
+2. Wypakuj pliki do C:\xampp\htdocs\projektbankowmat\ i zezwól na nadpisanie wskazanych plików PHP/HTML.
+3. W paczce znajduje się plik dostepnosc.js z właściwym rozszerzeniem. Jeśli przeglądarka pobrała wyłącznie dostepnosc.js.txt, zmień jego nazwę na dostepnosc.js i zostaw tylko jedną wersję.
+4. Otwórz przez localhost, np. http://localhost/projektbankowmat/Dostepnosc.php (nie otwieraj PHP dwuklikiem z dysku).
+5. Na stronach projektu pojawi się pływający przycisk „Aa” w prawym dolnym rogu. Prowadzi do ustawień dostępności.
+
+CO ROBIĄ USTAWIENIA
+- Jasność: 70–130%, krok 5%.
+- Wielkość tekstu/interfejsu: 100–130%, krok 5%. To powiększenie całego interfejsu, żeby tekst i elementy zachowały wzajemne proporcje.
+- Tryb ciemny, tryb jasny oraz inwersja kolorów.
+- Przywrócenie ustawień domyślnych.
+
+Ustawienia są przechowywane w localStorage tej przeglądarki. Nie wymagają nowych tabel w MySQL i nie są przypisane do User1/User2.
+
+Uwaga: filtr zmienia kolory całego ekranu. Obrazy i filmy są korygowane osobno, żeby nie wyglądały jak negatyw w trybie jasnym/inwersji.

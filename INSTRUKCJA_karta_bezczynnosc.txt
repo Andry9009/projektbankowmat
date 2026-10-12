@@ -1,0 +1,15 @@
+BANKOMAT 3000 — OCHRONA PRZED BEZCZYNNOSCIĄ
+
+1. Zrób kopię zapasową obecnego folderu projektu.
+2. Rozpakuj tę paczkę do C:\xampp\htdocs\projektbankowmat\ i pozwól na nadpisanie plików.
+3. Paczka zawiera aktualne ekrany z poprzedniej paczki językowej oraz cztery nowe pliki:
+   - karta_bezczynnosc.js
+   - status_karty.php
+   - odbierz_karte.php
+   - zablokuj_karte_bezczynnosc.php
+4. Po 20 sekundach bez interakcji pojawia się animacja karty. Animacja trwa 2 sekundy i zapętla się.
+5. Użytkownik ma 10 sekund na przycisk Odbierz kartę. Odbiór kończy sesję, ale nie blokuje karty.
+6. Jeśli karta nie zostanie odebrana, jej konto w tabeli users otrzymuje blocked=1 oraz failed_attempts=3; aplikacja pokazuje kartę zatrzymaną.
+7. Język komunikatu końcowego pochodzi z ciasteczka bankomat_lang.
+
+Wymagane istniejące pliki: database.php, dostepnosc.js, Pin style.css, Operacje.css oraz tabela users z polami username, blocked i failed_attempts.

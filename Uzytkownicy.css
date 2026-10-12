@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #20252b;
+    color: white;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 150px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #263238;
+    border-bottom: 5px solid #111820;
+}
+
+header h1 {
+    font-size: 44px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    min-height: 650px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #37474f;
+}
+
+
+/* =========================
+   CAŁY BANKOMAT
+========================= */
+
+.atm {
+    position: relative;
+
+    width: 1000px;
+    height: 560px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================
+   PRZYCISKI BOCZNE
+========================= */
+
+.side-buttons {
+    position: absolute;
+
+    top: 80px;
+    height: 390px;
+
+    width: 220px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    z-index: 1;
+}
+
+.left-buttons {
+    left: 0;
+    align-items: flex-end;
+}
+
+.right-buttons {
+    right: 0;
+    align-items: flex-start;
+}
+
+
+/* =========================
+   PRZYCISK
+========================= */
+
+.atm-button {
+    width: 250px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #263238;
+
+    border: 4px solid #111820;
+    border-radius: 14px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 23px;
+    font-weight: bold;
+
+    box-shadow:
+        0 7px 0 #111820,
+        0 10px 20px rgba(0, 0, 0, 0.35);
+
+    transition: 0.15s;
+}
+
+.atm-button:hover {
+    background-color: #37474f;
+}
+
+.atm-button:active {
+    transform: translateY(7px);
+
+    box-shadow:
+        0 0 0 #111820,
+        0 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+.atm-button.exit {
+    background-color: #546e7a;
+}
+
+.atm-button.exit:hover {
+    background-color: #607d8b;
+}
+
+
+/* =========================
+   ŚRODKOWY PANEL
+========================= */
+
+.atm-screen {
+    position: relative;
+
+    z-index: 5;
+
+    width: 560px;
+    height: 400px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #1c2228;
+
+    border: 6px solid #111820;
+    border-radius: 25px;
+
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.55);
+
+}
+
+
+/* =========================
+   RAMKA EKRANU
+========================= */
+
+.screen-frame {
+    width: 470px;
+    height: 310px;
+
+    padding: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #080c0f;
+
+    border: 5px solid #263238;
+    border-radius: 15px;
+
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, 0.7);
+}
+
+
+/* =========================
+   EKRAN
+========================= */
+
+.screen {
+    width: 100%;
+    height: 100%;
+
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background-color: #263238;
+
+    border: 3px solid #546e7a;
+    border-radius: 10px;
+}
+
+.screen h2 {
+    margin-bottom: 25px;
+
+    color: #90caf9;
+
+    font-size: 32px;
+}
+
+.screen p {
+    max-width: 350px;
+
+    color: #b0bec5;
+
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.screen-line {
+    width: 75%;
+    height: 2px;
+
+    margin: 25px 0;
+
+    background-color: #546e7a;
+}
+
+.screen-info {
+    color: #90a4ae !important;
+
+    font-size: 16px !important;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    height: 120px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background-color: #161b20;
+
+    color: #90a4ae;
+
+    font-size: 16px;
+}
+
+footer a {
+    color: #90caf9;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   MAŁY EKRAN
+========================= */
+
+@media (max-width: 900px) {
+
+    .atm {
+        width: 100%;
+        height: auto;
+
+        padding: 30px 15px;
+
+        flex-direction: column;
+    }
+
+    .side-buttons {
+        position: absolute;
+
+        top: 70px;
+        height: 380px;
+
+        width: 270px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        z-index: 1;
+    }
+
+    .atm-button {
+        width: 220px;
+    }
+
+    .atm-screen {
+        order: -1;
+
+        width: 95%;
+        max-width: 560px;
+        margin-bottom: 30px;
+    }
+}

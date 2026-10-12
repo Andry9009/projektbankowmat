@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #20252b;
+    color: white;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    height: 150px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #263238;
+    border-bottom: 5px solid #111820;
+
+    font-size: 30px;
+}
+
+header h1 {
+    letter-spacing: 2px;
+}
+
+/* ===== MAIN ===== */
+
+main {
+    min-height: 650px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    background-color: #37474f;
+}
+
+/* Napis "Wprowadź PIN" */
+
+#opis {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* ===== FORMULARZ ===== */
+
+form {
+    width: 430px;
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: #1c2228;
+    border: 4px solid #111820;
+    border-radius: 15px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== WYŚWIETLACZ PIN ===== */
+
+form > section:first-child {
+    width: 100%;
+    margin-bottom: 30px;
+
+    display: flex;
+    justify-content: center;
+}
+
+label {
+    width: 300px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #080c0f;
+    border: 3px solid #607d8b;
+    border-radius: 8px;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    color: #b0bec5;
+}
+
+/* To jest najważniejsze dla przesuwania cyfr */
+
+#pin {
+    display: inline-block;
+
+    width: 125px;
+    min-width: 125px;
+
+    text-align: center;
+
+    font-size: 32px;
+    letter-spacing: 8px;
+    color: white;
+}
+
+/* ===== WIERSZE PRZYCISKÓW ===== */
+
+form > section:not(:first-child):not(:last-child) {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+/* ===== PRZYCISKI CYFROWE ===== */
+
+button {
+    width: 90px;
+    height: 65px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #455a64;
+    color: white;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #263238;
+
+    transition: 0.1s;
+}
+
+button:hover {
+    background-color: #546e7a;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* ===== ENTER ===== */
+
+#submit {
+    background-color: #2e7d32;
+}
+
+#submit:hover {
+    background-color: #388e3c;
+}
+
+/* ===== DEL ===== */
+
+#clear {
+    background-color: #c62828;
+}
+
+#clear:hover {
+    background-color: #d32f2f;
+}
+
+/* ===== KOMUNIKATY ===== */
+
+form > section:last-child {
+    width: 100%;
+    min-height: 75px;
+
+    margin-top: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+#message {
+    min-height: 25px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    color: #ffca28;
+}
+
+#blockedMessage {
+    margin-top: 8px;
+
+    font-size: 16px;
+
+    color: #ef9a9a;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    height: 120px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #161b20;
+
+    color: #90a4ae;
+
+    font-size: 16px;
+}
+
+footer a {
+    color: #90caf9;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+#cancel {
+    margin-top: 20px;
+
+    color: #90caf9;
+    font-size: 20px;
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+#cancel:hover {
+    color: white;
+}
+
+#ejectCard {
+    display: none;
+    margin-top: 20px;
+    padding: 15px 25px;
+    background-color: #757575;
+    border: 3px solid #424242;
+    border-radius: 8px;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#ejectCard:hover {
+    background-color: #9e9e9e;
+}
+
+#cancel {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+
+    background-color: #757575;
+    color: white;
+
+    border: 3px solid #424242;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 0 #212121;
+}
+
+#cancel:hover {
+    background-color: #9e9e9e;
+}

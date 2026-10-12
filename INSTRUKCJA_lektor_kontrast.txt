@@ -1,0 +1,24 @@
+BANKOMAT 3000 — ASYSTA GŁOSOWA I TRYB WYSOKIEGO KONTRASTU
+
+CO DODANO
+- Przycisk „Aa” włącza i wyłącza asystę głosową. Stan jest zapamiętywany w przeglądarce.
+- Najechanie myszą lub ustawienie fokusu klawiaturą na przycisku, linku, polu, nagłówku, komunikacie lub saldzie odczytuje jego tekst w wybranym języku.
+- Po wejściu na ekran lektor opisuje jego cel i podpowiada kolejny krok.
+- Na Uzytkownik1.html komunikat „Menu główne. Wybierz opcję.” jest ponawiany co 5 sekund, jeżeli lektor jest włączony i nie mówi w danej chwili.
+- Przycisk zębatki otwiera ustawienia dostępności.
+- Dodano tryb wysokiego kontrastu: czarne tło, żółte litery i żółte obramowania.
+- Ekran wyboru języka (wybor_jezyka.php) jest objęty lektorem; przyciski języków są odczytywane w ich własnym języku.
+- Ruch myszą resetuje licznik bezczynności karty, tak samo jak klawiatura i kliknięcia.
+
+INSTALACJA
+1. Zrób kopię zapasową folderu projektbankowmat.
+2. Wypakuj pliki z ZIP bezpośrednio do C:\xampp\htdocs\projektbankowmat\ i zezwól na nadpisanie wskazanych plików.
+3. Upewnij się, że pliki dostepnosc.js, dostepnosc.css, jezyki.js, lektor.js i karta_bezczynnosc.js leżą w tym samym folderze co strony PHP/HTML.
+4. Odśwież stronę skrótem Ctrl+F5.
+5. Kliknij „Aa”, aby włączyć głos; kliknij ponownie, aby go wyłączyć. Zębatka otwiera ustawienia.
+6. Wejdź w ustawienia dostępności i wybierz „Tryb o wysokim kontraście (czarno-żółty)”.
+
+UWAGI
+- Głos korzysta z syntezy mowy dostępnej w przeglądarce. Dostępność konkretnych głosów i wymowa zależą od systemu i przeglądarki.
+- Ustawienia jasności, rozmiaru i motywu są przechowywane w localStorage. Lektor jest domyślnie wyłączony i włącza się dopiero po kliknięciu Aa.
+- Przed demonstracją sprawdź wszystkie ekrany lokalnie w XAMPP. Nie uruchamiano paczki na Twojej własnej bazie danych.
