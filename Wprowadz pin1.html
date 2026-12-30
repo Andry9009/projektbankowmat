@@ -47,14 +47,14 @@
 
             <section>
                 <button type="button" data-number="0">0</button>
-                <button type="submit" id="submit">Enter</button>
-                <button type="button" id="clear">Del</button>
+                <button type="submit" id="submit">ZATWIERDŹ</button>
+                <button type="button" id="clear">KASUJ</button>
             </section>
 
             <section>
                 <p id="message"></p>
                 <p id="blockedMessage"></p>
-                <a id="cancel" href="Strona Glowna.php">ANULUJ</a>
+                <a id="cancel" href="zakoncz_sesje.php">ANULUJ</a>
             </section>
 
         </form>
@@ -107,6 +107,10 @@
         errorMessage.textContent =
             "Nie znaleziono użytkownika.";
 
+    }
+
+    if (error === "database") {
+        errorMessage.textContent = "Błąd połączenia z bazą danych.";
     }
 </script>
 

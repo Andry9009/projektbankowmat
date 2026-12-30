@@ -2,6 +2,10 @@
 
 require_once "database.php";
 
+// Reconcile the lock flag with the authoritative three-failure counter before
+// rendering card availability on the selection screen.
+$conn->query("UPDATE users SET blocked = 1 WHERE failed_attempts >= 3 AND blocked = 0");
+
 $result = $conn->query(
     "SELECT username, blocked
      FROM users
@@ -47,6 +51,8 @@ while ($row = $result->fetch_assoc()) {
 </header>
 
 <main>
+
+    <div id="videoIntro" aria-label="Intro video"><video id="introVideo" autoplay muted playsinline></video></div>
 
     <p id="opis">
         Proszę wybrać kartę:
@@ -132,6 +138,50 @@ while ($row = $result->fetch_assoc()) {
 
     <script src="jezyki.js"></script>
     <script src="lektor.js"></script>
+    <script>
+    (() => {
+        const intro = document.getElementById("videoIntro");
+        const video = document.getElementById("introVideo");
+        const clips = [
+            "Jojo's bizarre adventure STEEL BALL RUN _ Official Trailer _ Netflix _ [fan made].mp4",
+            "Rust.mp4"
+        ];
+        let timer = null;
+        let index = 0;
+
+        function play(clipIndex) {
+            index = clipIndex;
+            video.src = clips[index];
+            video.play().catch(() => {});
+        }
+
+        function show() {
+            intro.hidden = false;
+            play(0);
+        }
+
+        function scheduleShow() {
+            window.clearTimeout(timer);
+            timer = window.setTimeout(show, 20000);
+        }
+
+        function hide() {
+            intro.hidden = true;
+            video.pause();
+            scheduleShow();
+        }
+
+        video.addEventListener("ended", () => play((index + 1) % clips.length));
+        intro.addEventListener("click", hide);
+        ["pointerdown", "pointermove", "keydown", "touchstart", "wheel"].forEach(eventName => {
+            document.addEventListener(eventName, () => {
+                if (intro.hidden) scheduleShow();
+            }, { passive: true });
+        });
+        show();
+    })();
+    </script>
+    <style>#videoIntro{position:fixed;inset:0;z-index:9999;background:#000}#videoIntro[hidden]{display:none}#introVideo{width:100%;height:100%;object-fit:cover;cursor:pointer}</style>
 </body>
 
 </html>

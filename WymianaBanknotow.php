@@ -16,6 +16,25 @@ $currencySymbols = [
 $selectedCurrency = $_POST["currency"] ?? "";
 $error = "";
 $success = "";
+$exchangedBanknotes = [];
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["collectExchange"])) {
+    unset($_SESSION["exchange_receipt"]);
+    header("Location: Uzytkownik1.html");
+    exit();
+}
+
+$collectView = ($_GET["stage"] ?? "") === "collect";
+$savedExchange = $_SESSION["exchange_receipt"] ?? null;
+if ($collectView && is_array($savedExchange)) {
+    $selectedCurrency = (string)($savedExchange["currency"] ?? "");
+    $success = (string)($savedExchange["success"] ?? "");
+    $exchangedBanknotes = is_array($savedExchange["banknotes"] ?? null)
+        ? $savedExchange["banknotes"]
+        : [];
+} elseif (!$collectView && !isset($_POST["exchange"])) {
+    unset($_SESSION["exchange_receipt"]);
+}
 
 $denominations = [];
 
@@ -68,13 +87,23 @@ if (
     $selectedCurrency = $_POST["currency"] ?? "";
     $fromDenomination = (int)($_POST["fromDenomination"] ?? 0);
     $toDenomination = (int)($_POST["toDenomination"] ?? 0);
-    $quantity = (int)($_POST["quantity"] ?? 0);
+    $rawQuantity = $_POST["quantity"] ?? "";
+    $quantity = is_string($rawQuantity) && ctype_digit($rawQuantity)
+        ? (int)$rawQuantity
+        : 0;
 
     if (!in_array($selectedCurrency, $allowedCurrencies, true)) {
 
         $error = "Nieprawidłowa waluta.";
 
     } elseif ($fromDenomination <= 0 || $toDenomination <= 0) {
+
+        $error = "Wybierz poprawne nominały.";
+
+    } elseif (
+        !in_array($fromDenomination, $denominations, true)
+        || !in_array($toDenomination, $denominations, true)
+    ) {
 
         $error = "Wybierz poprawne nominały.";
 
@@ -86,6 +115,10 @@ if (
 
         $error = "Liczba banknotów musi być większa od 0.";
 
+    } elseif ($quantity > 10000) {
+
+        $error = "Nie można wymienić więcej niż 10000 banknotów naraz.";
+
     } elseif (($fromDenomination * $quantity) % $toDenomination !== 0) {
 
         // Liczy się łączna wartość oddawanych banknotów, np. 10 × 100 = 1000,
@@ -93,6 +126,10 @@ if (
         $error =
             "Tej kwoty nie można dokładnie wymienić "
             . "na wybrany nominał.";
+
+    } elseif (intdiv($fromDenomination * $quantity, $toDenomination) > 30) {
+
+        $error = "Można otrzymać maksymalnie 30 banknotów podczas wymiany.";
 
     } else {
 
@@ -103,7 +140,7 @@ if (
 
         try {
 
-            /* Sprawdzamy banknot oddawany */
+            /* Sprawdzamy, czy nominał oddawany jest znany bankomatowi. */
             $stmt = $conn->prepare(
                 "SELECT quantity
                  FROM atm_banknotes
@@ -131,14 +168,7 @@ if (
                 );
             }
 
-            if ((int)$source["quantity"] < $quantity) {
-                throw new Exception(
-                    "Bankomat nie ma tylu wybranych banknotów."
-                );
-            }
-
-
-            /* Sprawdzamy banknoty, które chcemy dostać */
+            /* Sprawdzamy zapas banknotów, które bankomat ma wydać. */
             $stmt = $conn->prepare(
                 "SELECT quantity
                  FROM atm_banknotes
@@ -174,21 +204,19 @@ if (
             }
 
 
-            /* Zabieramy stare banknoty */
+            /* Bankomat przyjmuje oddane banknoty i zwiększa ich zapas. */
             $stmt = $conn->prepare(
                 "UPDATE atm_banknotes
-                 SET quantity = quantity - ?
+                 SET quantity = quantity + ?
                  WHERE currency_code = ?
-                   AND denomination = ?
-                   AND quantity >= ?"
+                   AND denomination = ?"
             );
 
             $stmt->bind_param(
-                "isdi",
+                "isi",
                 $quantity,
                 $selectedCurrency,
-                $fromDenomination,
-                $quantity
+                $fromDenomination
             );
 
             $stmt->execute();
@@ -202,19 +230,21 @@ if (
             $stmt->close();
 
 
-            /* Dodajemy banknoty docelowe */
+            /* Wydajemy banknoty docelowe i zmniejszamy ich zapas. */
             $stmt = $conn->prepare(
                 "UPDATE atm_banknotes
-                 SET quantity = quantity + ?
+                 SET quantity = quantity - ?
                  WHERE currency_code = ?
-                   AND denomination = ?"
+                   AND denomination = ?
+                   AND quantity >= ?"
             );
 
             $stmt->bind_param(
-                "isd",
+                "isii",
                 $newBanknotes,
                 $selectedCurrency,
-                $toDenomination
+                $toDenomination,
+                $newBanknotes
             );
 
             $stmt->execute();
@@ -227,9 +257,38 @@ if (
 
             $stmt->close();
 
+            $stmt = $conn->prepare(
+                "SELECT rate_to_pln FROM currencies WHERE code = ? LIMIT 1"
+            );
+            $stmt->bind_param("s", $selectedCurrency);
+            $stmt->execute();
+            $currency = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+            if (!$currency || (float)$currency["rate_to_pln"] <= 0) {
+                throw new Exception("Nie znaleziono kursu wybranej waluty.");
+            }
+
+            $totalAmount = $fromDenomination * $quantity;
+            $amountPLN = round($totalAmount * (float)$currency["rate_to_pln"], 2);
+            $stmt = $conn->prepare(
+                "INSERT INTO transactions
+                    (username, type, currency_code, amount, amount_pln)
+                 VALUES (?, 'WYMIANA', ?, ?, ?)"
+            );
+            $stmt->bind_param("ssdd", $username, $selectedCurrency, $totalAmount, $amountPLN);
+            $stmt->execute();
+            $stmt->close();
+
             $conn->commit();
 
             $symbol = $currencySymbols[$selectedCurrency];
+
+            // Banknoty do pokazania w animacji wydawania (maksymalnie 30, jak przy wypłacie).
+            $exchangedBanknotes = array_fill(
+                0,
+                min($newBanknotes, 30),
+                $toDenomination
+            );
 
             $success =
                 $quantity
@@ -243,6 +302,14 @@ if (
                 . $toDenomination
                 . " "
                 . $symbol;
+
+            $_SESSION["exchange_receipt"] = [
+                "currency" => $selectedCurrency,
+                "success" => $success,
+                "banknotes" => $exchangedBanknotes
+            ];
+            header("Location: WymianaBanknotow.php?stage=collect");
+            exit();
 
         } catch (Throwable $e) {
 
@@ -345,7 +412,34 @@ if (
             </strong>
         </p>
 
-    <?php endif; ?>
+        <!-- ANIMACJA ODBIORU BANKNOTÓW (jak przy wypłacie) -->
+
+        <div id="cashOutput">
+            <div id="cashMachine">
+                <div id="banknoteSlot">
+                    <span>Bankomat</span>
+                </div>
+            </div>
+
+            <div id="banknoteInfo">Przygotowanie gotówki...</div>
+
+            <form action="WymianaBanknotow.php" method="POST">
+                <input
+                    type="hidden"
+                    name="currency"
+                    value="<?php echo htmlspecialchars($selectedCurrency); ?>"
+                >
+                <button id="takeCash" type="submit" name="collectExchange" value="1">ODBIERZ</button>
+            </form>
+        </div>
+
+        <script>
+        const banknotes = <?php echo json_encode($exchangedBanknotes); ?>;
+        const currencySymbol = <?php echo json_encode($currencySymbols[$selectedCurrency], JSON_UNESCAPED_UNICODE); ?>;
+        </script>
+        <script src="Wyplata.js"></script>
+
+    <?php else: ?>
 
     <form method="POST" class="exchange-form">
 
@@ -455,6 +549,8 @@ if (
 
     </form>
 
+    <?php endif; ?>
+
 <?php endif; ?>
 
 <a href="Uzytkownik1.html" class="button cancel">
@@ -475,6 +571,6 @@ if (
     <script src="jezyki.js"></script>
     <script src="karta_bezczynnosc.js"></script>
     <script src="lektor.js"></script>
+    <script src="reklama_operacji.js"></script>
 </body>
 </html>
-
