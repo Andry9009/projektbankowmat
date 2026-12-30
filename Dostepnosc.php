@@ -47,7 +47,7 @@
 
         <div class="a11y-setting">
             <p class="a11y-label">Pomoc głosowa</p>
-            <p class="a11y-note">Włącz przycisk Aa, aby odczytywać opisy elementów, komunikaty i kolejne kroki. Co 10 sekund lektor powtarza podpowiedź dla bieżącego ekranu.</p>
+            <p class="a11y-note">Włącz przycisk Aa, aby odczytywać opisy elementów, komunikaty i kolejne kroki.</p>
             <button type="button" id="voiceAssistantToggleInline" class="a11y-voice-setting-button" aria-pressed="false">Włącz lektora (Aa)</button>
         </div>
 

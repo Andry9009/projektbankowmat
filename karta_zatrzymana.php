@@ -57,7 +57,7 @@ session_destroy();
     </p>
 
     <p>
-        Skontaktuj się z bankiem w celu jej odblokowania.
+        Dla odblokowania karty zadzwoń na 123-456-789.
     </p>
 
     <p>
@@ -76,18 +76,41 @@ session_destroy();
 
 </footer>
 
-<script>
-
-    setTimeout(function() {
-        window.location.href = "Strona Glowna.php";
-    }, 10000);
-
-</script>
-
     <script src="dostepnosc.js"></script>
 
     <script src="jezyki.js"></script>
     <script src="lektor.js"></script>
+    <script>
+    (() => {
+        const returnHome = () => { window.location.href = "Strona Glowna.php"; };
+        const voiceEnabled = window.BankomatVoice && window.BankomatVoice.isEnabled();
+        if (!voiceEnabled || !("speechSynthesis" in window)) {
+            window.setTimeout(returnHome, 10000);
+            return;
+        }
+
+        let speechStarted = false;
+        let finished = false;
+        const fallback = window.setTimeout(() => {
+            if (finished) return;
+            finished = true;
+            window.clearInterval(timer);
+            window.setTimeout(returnHome, 10000);
+        }, 4000);
+        const timer = window.setInterval(() => {
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+                if (!speechStarted) window.clearTimeout(fallback);
+                speechStarted = true;
+                return;
+            }
+            if (speechStarted) {
+                finished = true;
+                window.clearInterval(timer);
+                window.setTimeout(returnHome, 10000);
+            }
+        }, 250);
+    })();
+    </script>
 </body>
 
 </html>

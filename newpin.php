@@ -1,6 +1,6 @@
 <?php
 
-require_once "database.php";
+require_once "sprawdz_sesje.php";
 
 ?>
 
@@ -101,11 +101,11 @@ require_once "database.php";
             <button type="button" data-number="0">0</button>
 
             <button type="button" id="submit">
-                Enter
+                ZATWIERDŹ
             </button>
 
             <button type="button" id="clear">
-                Del
+                KASUJ
             </button>
 
         </section>

@@ -8,6 +8,7 @@
     const TEXT = {
         pl: {
             on: "Włącz asystę głosową", off: "Wyłącz asystę głosową",
+            inlineOn: "Włącz lektora (Aa)", inlineOff: "Wyłącz lektora (Aa)",
             onMessage: "Asysta głosowa włączona. Będę odczytywać elementy po najechaniu i opisywać kolejne kroki.",
             offMessage: "Asysta głosowa wyłączona.",
             menu: "Menu główne. Wybierz opcję.",
@@ -28,6 +29,7 @@
         },
         en: {
             on: "Enable voice assistance", off: "Disable voice assistance",
+            inlineOn: "Enable voice guide (Aa)", inlineOff: "Disable voice guide (Aa)",
             onMessage: "Voice assistance enabled. I will read items when you point at them and explain the next steps.",
             offMessage: "Voice assistance disabled.",
             menu: "Main menu. Please choose an option.",
@@ -48,6 +50,7 @@
         },
         ru: {
             on: "Включить голосовую помощь", off: "Выключить голосовую помощь",
+            inlineOn: "Включить голосового помощника (Aa)", inlineOff: "Выключить голосового помощника (Aa)",
             onMessage: "Голосовая помощь включена. Я буду озвучивать элементы при наведении и объяснять следующие шаги.",
             offMessage: "Голосовая помощь выключена.",
             menu: "Главное меню. Выберите действие.",
@@ -68,6 +71,7 @@
         },
         fr: {
             on: "Activer l’assistance vocale", off: "Désactiver l’assistance vocale",
+            inlineOn: "Activer le guide vocal (Aa)", inlineOff: "Désactiver le guide vocal (Aa)",
             onMessage: "Assistance vocale activée. Je lirai les éléments au survol et expliquerai les étapes suivantes.",
             offMessage: "Assistance vocale désactivée.",
             menu: "Menu principal. Veuillez choisir une option.",
@@ -102,7 +106,7 @@
     let lastSpokenText = "";
     let lastSpeechAt = 0;
     let menuRepeatTimer = null;
-    const REPEAT_AFTER_MS = 10000;
+    const REPEAT_AFTER_MS = 5000;
 
     function getLocale(element) {
         const localLang = element && element.closest ? element.closest("[lang]")?.getAttribute("lang") : "";
@@ -191,7 +195,7 @@
         const labels = localButtonText();
         document.querySelectorAll("#voiceAssistantToggle, #voiceAssistantToggleInline").forEach(button => {
             if (button.id === "voiceAssistantToggleInline") {
-                button.textContent = enabled ? "Wyłącz lektora (Aa)" : "Włącz lektora (Aa)";
+                button.textContent = enabled ? labels.inlineOff : labels.inlineOn;
             } else {
                 button.textContent = enabled ? "Aa 🔊" : "Aa";
             }
@@ -258,7 +262,10 @@
         }
         if (path === "newpin.php") return document.getElementById("opis")?.innerText || labels.changePin;
         if (path === "dostepnosc.php") return labels.accessibility;
-        if (path === "karta_zatrzymana.php") return document.querySelector("#opis")?.innerText || labels.cardTake;
+        if (path === "karta_zatrzymana.php") {
+            const notice = document.querySelector("main");
+            return notice?.innerText.replace(/\s+/g, " ").trim() || labels.cardTake;
+        }
 
         const heading = document.querySelector("main h2, main h1, #opis");
         const instruction = document.querySelector("main .instruction, main .info, main .screen p");
@@ -282,6 +289,7 @@
         if (menuRepeatTimer) return;
         menuRepeatTimer = window.setInterval(() => {
             if (!enabled || !("speechSynthesis" in window)) return;
+            if (decodeURIComponent(window.location.pathname).split("/").pop().toLowerCase() === "karta_zatrzymana.php") return;
             if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
             if (pickupPromptOpen()) return; // ekran „Odbierz kartę” ma własne powtarzanie co 5 s
             if (Date.now() - lastSpeechAt < REPEAT_AFTER_MS) return;

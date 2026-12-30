@@ -40,7 +40,7 @@ $showReceipt = isset($_POST["receipt"]) && $_POST["receipt"] === "yes";
 if (isset($_POST["receipt"]) && $_POST["receipt"] === "no") {
     unset($_SESSION["last_transaction_id"]);
 
-    header("Location: Strona Glowna.php");
+    header("Location: zakoncz_sesje.php");
     exit();
 }
 
@@ -168,7 +168,7 @@ if (isset($_POST["receipt"]) && $_POST["receipt"] === "no") {
             DRUKUJ
         </button>
 
-        <a href="Strona Glowna.php" class="button cancel">
+        <a href="zakoncz_sesje.php" class="button cancel">
             ZAKOŃCZ
         </a>
 

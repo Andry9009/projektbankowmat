@@ -1,8 +1,8 @@
-/* Mechanika bezczynności karty: 20 s bez działania -> wysunięcie karty; kolejne 10 s -> blokada. */
+/* Po 30 s bezczynności wybór przedłuża sesję; brak wyboru przez 10 s blokuje kartę. */
 (() => {
     "use strict";
 
-    const IDLE_MS = 20_000;
+    const IDLE_MS = 30_000;
     const PICKUP_SECONDS = 10;
     const SPEAK_EVERY_MS = 5_000;
     const VOICE_STORAGE_KEY = "bankomat3000_voice_assistant_v1";
@@ -15,41 +15,40 @@
     const language = languageFromCookie();
     const messages = {
         pl: {
-            title: "Odbierz kartę!",
-            prompt: "Nie wykryto aktywności. Odbierz kartę w ciągu 10 sekund.",
+            title: "Czy chcesz kontynuować?",
+            prompt: "Wybierz jedną z opcji.",
             countdown: seconds => `Karta zostanie zabrana ze względów bezpieczeństwa za ${seconds} s.`,
-            button: "ODBIERZ KARTĘ",
+            more: "POTRZEBUJĘ WIĘCEJ CZASU", finish: "ZAKOŃCZ",
             retry: "Nie udało się połączyć z bankomatem. Ponawianie blokady…",
-            spoken: "Odbierz kartę"
+            spoken: "Czy chcesz kontynuować? Wybierz potrzebuję więcej czasu albo zakończ."
         },
         en: {
-            title: "Take your card!",
-            prompt: "No activity detected. Take your card within 10 seconds.",
+            title: "Would you like to continue?",
+            prompt: "Choose one of the options.",
             countdown: seconds => `The card will be retained for security reasons in ${seconds} s.`,
-            button: "TAKE CARD",
+            more: "I NEED MORE TIME", finish: "THAT'S IT",
             retry: "Could not connect to the ATM. Retrying card blocking…",
-            spoken: "Take your card"
+            spoken: "Would you like to continue? Choose more time or finish."
         },
         ru: {
-            title: "Заберите карту!",
-            prompt: "Активность не обнаружена. Заберите карту в течение 10 секунд.",
+            title: "Хотите продолжить?",
+            prompt: "Выберите один из вариантов.",
             countdown: seconds => `Карта будет изъята в целях безопасности через ${seconds} с.`,
-            button: "ЗАБРАТЬ КАРТУ",
+            more: "МНЕ НУЖНО БОЛЬШЕ ВРЕМЕНИ", finish: "ЗАКОНЧИТЬ",
             retry: "Нет соединения с банкоматом. Повторная попытка блокировки…",
-            spoken: "Заберите карту"
+            spoken: "Хотите продолжить? Выберите: нужно больше времени или закончить."
         },
         fr: {
-            title: "Récupérez votre carte !",
-            prompt: "Aucune activité détectée. Récupérez votre carte dans les 10 secondes.",
+            title: "Voulez-vous continuer ?",
+            prompt: "Choisissez une option.",
             countdown: seconds => `La carte sera retenue pour des raisons de sécurité dans ${seconds} s.`,
-            button: "RÉCUPÉRER LA CARTE",
+            more: "J’AI BESOIN DE PLUS DE TEMPS", finish: "TERMINER",
             retry: "Connexion au DAB impossible. Nouvelle tentative de blocage…",
-            spoken: "Récupérez votre carte"
+            spoken: "Voulez-vous continuer ? Choisissez plus de temps ou terminer."
         }
     };
     const text = messages[language];
     const speechLang = { pl: "pl-PL", en: "en-US", ru: "ru-RU", fr: "fr-FR" }[language];
-
     let idleTimer = null;
     let countdownTimer = null;
     let speakTimer = null;
@@ -74,10 +73,13 @@
             #atm-idle-card .atm-idle-chip { width:30px; height:23px; margin-top:13px; border-radius:5px; background:linear-gradient(135deg,#fff59d,#b0bec5); border:1px solid #eceff1; }
             #atm-idle-card .atm-idle-card-line { height:7px; width:62px; margin-top:10px; border-radius:4px; background:#cfd8dc; opacity:.85; }
             #atm-idle-card .atm-idle-card-mark { position:absolute; right:12px; bottom:10px; font-size:16px; font-weight:bold; color:#fff; }
-            #atm-idle-card-dialog form { display:flex !important; justify-content:center !important; align-items:center !important; width:100% !important; margin:10px 0 0 !important; padding:0 !important; background:none !important; border:0 !important; box-shadow:none !important; }
-            #atm-idle-card-button { display:block !important; width:min(480px,100%) !important; min-width:0 !important; max-width:100% !important; height:auto !important; min-height:88px !important; margin:0 auto !important; padding:20px 28px !important; white-space:normal !important; overflow-wrap:anywhere; text-align:center !important; line-height:1.2 !important; letter-spacing:0 !important; text-transform:none !important; font-family:Arial,sans-serif !important; font-size:clamp(24px,4.2vw,34px) !important; font-weight:bold !important; background:#2e7d32; color:#fff; border:3px solid #81c784; border-radius:12px; cursor:pointer; box-shadow:0 6px 0 #1b5e20; }
+            #atm-idle-card-dialog .idle-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; width:100%; margin-top:10px; }
+            #atm-idle-card-dialog .idle-actions button { flex:1 1 220px; min-width:0; min-height:76px; padding:18px 22px; white-space:normal; overflow-wrap:anywhere; text-align:center; line-height:1.2; font-family:Arial,sans-serif; font-size:clamp(20px,3.3vw,28px); font-weight:bold; color:#fff; border:3px solid #81c784; border-radius:12px; cursor:pointer; box-shadow:0 6px 0 #1b5e20; }
+            #atm-idle-card-button { background:#2e7d32; }
             #atm-idle-card-button:hover { background:#388e3c; }
-            #atm-idle-card-button:active { transform:translateY(3px); box-shadow:0 3px 0 #1b5e20; }
+            #atm-idle-finish-button { background:#455a64; border-color:#90a4ae !important; box-shadow:0 6px 0 #263238 !important; }
+            #atm-idle-finish-button:hover { background:#546e7a; }
+            #atm-idle-card-dialog .idle-actions button:active { transform:translateY(3px); }
             #atm-idle-card-retry { color:#ffcc80; font-weight:bold; min-height:1.5em; }
             @keyframes atm-idle-card-eject { 0%,100% { transform:translate(-50%,68px); opacity:.85; } 42%,66% { transform:translate(-50%,-20px); opacity:1; } }
             @media (prefers-reduced-motion: reduce) { #atm-idle-card { animation-duration:4s; } }
@@ -144,11 +146,11 @@
                 </div>
                 <p id="atm-idle-countdown"></p>
                 <p id="atm-idle-card-retry" aria-live="polite"></p>
-                <form method="POST" action="odbierz_karte.php">
-                    <button id="atm-idle-card-button" type="submit">${text.button}</button>
-                </form>
+                <div class="idle-actions"><button id="atm-idle-card-button" type="button">${text.more}</button><button id="atm-idle-finish-button" type="button">${text.finish}</button></div>
             </div>`;
         document.body.appendChild(overlay);
+        document.getElementById("atm-idle-finish-button").addEventListener("click", () => { window.location.href = "zakoncz_sesje.php"; });
+        document.getElementById("atm-idle-card-button").addEventListener("click", () => { clearInterval(countdownTimer); clearInterval(speakTimer); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); overlay.remove(); document.body.style.overflow = ""; promptOpen = false; blocking = false; resetIdleTimer(); });
         remaining = PICKUP_SECONDS;
         updateCountdown();
         speakPrompt();
@@ -186,8 +188,12 @@
                 body: "reason=idle"
             });
             const result = await response.json();
-            if (result && (result.ok || result.reason === "no_session")) {
+            if (result && result.ok) {
                 window.location.href = "karta_zatrzymana.php?reason=idle";
+                return;
+            }
+            if (result && result.reason === "no_session") {
+                window.location.href = "Strona Glowna.php";
                 return;
             }
             blocking = false;

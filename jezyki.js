@@ -19,6 +19,39 @@
 
     function translateDynamic(text) {
         let m;
+        if (text === "WYMIANA") {
+            return { en: "EXCHANGE", ru: "ОБМЕН", fr: "ÉCHANGE" }[language] || text;
+        }
+        if (text === "KASUJ") {
+            if (language === "en") return "CLEAR";
+            if (language === "ru") return "СТЕРЕТЬ";
+            if (language === "fr") return "EFFACER";
+        }
+        if (text === "ZATWIERDŹ") {
+            if (language === "en") return "CONFIRM";
+            if (language === "ru") return "ПОДТВЕРДИТЬ";
+            if (language === "fr") return "VALIDER";
+        }
+        if (text === "Włącz przycisk Aa, aby odczytywać opisy elementów, komunikaty i kolejne kroki.") {
+            if (language === "en") return "Turn on the Aa button to have element descriptions, messages and next steps read aloud.";
+            if (language === "ru") return "Включите кнопку Aa, чтобы озвучивать описания элементов, сообщения и следующие шаги.";
+            if (language === "fr") return "Activez le bouton Aa pour faire lire à voix haute les descriptions des éléments, les messages et les étapes suivantes.";
+        }
+        if (text === "PIN-y nie są takie same.") {
+            if (language === "en") return "The PINs do not match.";
+            if (language === "ru") return "PIN-коды не совпадают.";
+            if (language === "fr") return "Les codes PIN ne correspondent pas.";
+        }
+        if (text === "Nie można wymienić więcej niż 10000 banknotów naraz.") {
+            if (language === "en") return "You cannot exchange more than 10,000 banknotes at once.";
+            if (language === "ru") return "За одну операцию можно обменять не более 10 000 банкнот.";
+            if (language === "fr") return "Vous ne pouvez pas échanger plus de 10 000 billets à la fois.";
+        }
+        if (text === "Można otrzymać maksymalnie 30 banknotów podczas wymiany.") {
+            if (language === "en") return "You can receive at most 30 banknotes in one exchange.";
+            if (language === "ru") return "За один обмен можно получить не более 30 банкнот.";
+            if (language === "fr") return "Vous pouvez recevoir au maximum 30 billets lors d’un échange.";
+        }
         if ((m = text.match(/^Błędny PIN\. Została (\d+) próba\.?$/))) {
             const n = m[1];
             if (language === "en") return `Incorrect PIN. ${n} attempt${n === "1" ? "" : "s"} remaining.`;

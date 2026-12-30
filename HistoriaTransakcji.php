@@ -11,13 +11,17 @@ $currencySymbols = [
     "UAH" => "₴"
 ];
 
-$result = $conn->query(
+$stmt = $conn->prepare(
     "SELECT type, currency_code, amount, amount_pln, created_at
      FROM transactions
-     WHERE username = '$username'
+     WHERE username = ?
      ORDER BY created_at DESC
      LIMIT 20"
 );
+$stmt->bind_param("s", $username);
+$stmt->execute();
+$result = $stmt->get_result();
+$stmt->close();
 
 ?>
 
@@ -34,26 +38,6 @@ $result = $conn->query(
     <link rel="stylesheet" href="dostepnosc.css">
     <link rel="shortcut icon" href="Icon.png" type="image/x-icon">
 
-    <style>
-        /* Wpłata - niebieska, wypłata - czerwona */
-        .transaction.deposit {
-            border-left: 8px solid #42a5f5 !important;
-        }
-
-        .transaction.deposit .transaction-top strong,
-        .transaction.deposit .transaction-bottom strong {
-            color: #64b5f6 !important;
-        }
-
-        .transaction.withdrawal {
-            border-left: 8px solid #ef5350 !important;
-        }
-
-        .transaction.withdrawal .transaction-top strong,
-        .transaction.withdrawal .transaction-bottom strong {
-            color: #ef5350 !important;
-        }
-    </style>
 </head>
 
 <body>
@@ -77,8 +61,11 @@ $result = $conn->query(
                 <?php
                 $symbol = $currencySymbols[$row["currency_code"]] ?? "";
 
-                $isDeposit = $row["type"] === "WPŁATA";
-                $typeClass = $isDeposit ? "deposit" : "withdrawal";
+                $typeClass = match ($row["type"]) {
+                    "WPŁATA" => "tx-deposit",
+                    "WYPŁATA" => "tx-withdrawal",
+                    default => "tx-other"
+                };
                 ?>
 
                 <div class="transaction <?php echo $typeClass; ?>">
